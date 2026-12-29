@@ -14,7 +14,7 @@ configuration:
   backupStorageLocation:
     - name: default
       provider: aws
-      bucket: diky-homelab-velero
+      bucket: byyld-velero-backup
       default: true
       config:
         region: us-east-2
