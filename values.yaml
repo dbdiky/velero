@@ -1,9 +1,41 @@
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.19.0     # match step 3
+    imagePullPolicy: IfNotPresent
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+
+credentials:
+  useSecret: true
+  existingSecret: velero-credentials
+
 configuration:
   backupStorageLocation:
     - name: default
       provider: aws
-      bucket: byyld-velero-backup
+      bucket: diky-homelab-velero
       default: true
       config:
         region: us-east-2
         profile: velero
+  volumeSnapshotLocation: []
+  defaultVolumesToFsBackup: true
+
+snapshotsEnabled: false
+deployNodeAgent: true
+
+schedules:
+  daily:
+    disabled: false
+    schedule: "0 3 * * *"
+    template:
+      ttl: 720h
+      includedNamespaces:
+        - argocd
+        - n8n
+        - plex
+        - adguard
+        - cert-manager
+        - nextcloud
+      defaultVolumesToFsBackup: true
