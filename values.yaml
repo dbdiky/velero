@@ -1,0 +1,9 @@
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: byyld-velero-backup
+      default: true
+      config:
+        region: us-east-2
+        profile: velero
